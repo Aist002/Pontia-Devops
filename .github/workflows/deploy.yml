@@ -2,6 +2,9 @@ name: Despliegue de Imagen
 
 on:
   workflow_dispatch:
+    push:
+    branches:
+      - feature/pipeline-deployment
 
 jobs:
 
