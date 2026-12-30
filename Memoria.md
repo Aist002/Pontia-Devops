@@ -6,14 +6,16 @@
 
 # Elias Bijloo Pardo
 ## Tareas
-- Crear repo y organizar repo
-- Crear app y Test
-- Creado dockerfile
-- Comprobar el test de PR
+- Creación y organización del repositorio remoto en GitHub
+- Creación de la aplicación API de tareas así como de los test unitarios
+- Creación del dockerfile 
+- Validación de que todo lo mencionado anteriormente funcione correctamente con el workflow de CI 
 
 ## Problemas
-- Adaptar los tests al workflow de CI 
+- Adaptar los tests al workflow de CI que en su primera version estaban diseñados para su ejecucion manual en local.
 
+## Resultado
+- La aplicacion API, sus test y la imagen de docker son ejecutados por el workflow sin problemas
 
 # María Rodríguez Vázquez
 
