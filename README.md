@@ -26,3 +26,24 @@ La aplicación usa `sqlite:///./tasks.db` por defecto. Para configurar otra base
 
 ## Pipelines
 
+### Pipeline de integración continua (CI)
+
+**Fichero:** [pull-request.yml](.github/workflows/pull-request.yml)
+
+Este pipeline se ejecuta automáticamente al abrir, reabrir o actualizar
+una pull request dirigida a la rama `main`, con el objetivo de validar
+los cambios antes de su integración.
+
+El workflow realiza las siguientes acciones:
+
+1. Descarga del código del repositorio.
+2. Configuración de Python 3.12 sobre Ubuntu.
+3. Instalación de las dependencias de `requirements.txt`.
+4. Ejecución de los tests mediante pytest y cálculo de la cobertura
+   del código con pytest-cov.
+5. Publicación de los resultados como comentario en la pull request.
+6. Comprobación de la construcción de la imagen Docker mediante Docker
+   Buildx, sin publicación en Docker Hub.
+
+Los resultados pueden consultarse desde la propia pull request o
+desde la pestaña Actions del repositorio.
