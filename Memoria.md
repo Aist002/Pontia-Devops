@@ -39,3 +39,30 @@
 - 5 tests superados y un 93 % de cobertura de código en la PR #3.
 - Publicación automática de los resultados en la pull request.
 - Construcción satisfactoria de la imagen Docker.
+
+
+# Xiaoting Yang
+
+## Tareas
+
+- Creación de la rama `feature/constr-pipeline` para desarrollar el pipeline de construcción.
+- Desarrollo del workflow `.github/workflows/build.yml` mediante GitHub Actions.
+- Configuración de la ejecución automática del pipeline con cada push o merge en la rama `main`.
+- Configuración de Docker Buildx para la construcción de la imagen Docker.
+- Autenticación en Docker Hub utilizando las variables `DOCKERHUB_USERNAME`, `DOCKERHUB_REPO` y el secreto `DOCKERHUB_TOKEN`.
+- Automatización de la construcción y publicación de la imagen Docker con las etiquetas `latest` y SHA del commit, permitiendo identificar la versión del código.
+- Configuración de la concurrencia para cancelar ejecuciones anteriores del mismo workflow que todavía estén en curso.
+- Creación de la pull request y comprobación del funcionamiento del pipeline.
+
+## Problemas
+
+- Tiempo, tiempo para realizar tareas en estas fechas señaladas.
+
+## Resultados
+
+- Pull request #9 integrada correctamente en la rama `main`.
+- Comprobaciones del pipeline de integración superadas en 38 segundos.
+- Ejecución satisfactoria del pipeline de construcción y publicación en 49 segundos.
+- Publicación correcta de la imagen en Docker Hub con las etiquetas `latest` y SHA del commit.
+- Verificación de que ambas etiquetas apuntan a la misma imagen mediante la comprobación de su digest.
+- Imagen disponible para su posterior despliegue en Azure.
