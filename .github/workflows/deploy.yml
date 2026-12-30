@@ -17,20 +17,21 @@ jobs:
         uses: azure/login@v3
         with:
           creds: '{"clientId":"${{ secrets.AZURE_CLIENT_ID }}","clientSecret":"${{ secrets.AZURE_CLIENT_SECRET }}","subscriptionId":"${{ secrets.AZURE_SUBSCRIPTION_ID }}","tenantId":"${{ secrets.AZURE_TENANT_ID }}"}'
-      
-      - name: Configure Docker Hub registry
-        env:
-          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
-          CONTAINER_APP_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME }}
-        run: |
-          az containerapp registry set \
-            --name "$CONTAINER_APP_NAME" \
-            --resource-group "$RESOURCE_GROUP" \
-            --server docker.io \
-            --username "$DOCKERHUB_USERNAME" \
-            --password "$DOCKERHUB_TOKEN"
+
+      # Comentado para comprobar error en configuracion 
+      # - name: Configure Docker Hub registry
+      #   env:
+      #     DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+      #     DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      #     RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      #     CONTAINER_APP_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME }}
+      #   run: |
+      #     az containerapp registry set \
+      #       --name "$CONTAINER_APP_NAME" \
+      #       --resource-group "$RESOURCE_GROUP" \
+      #       --server docker.io \
+      #       --username "$DOCKERHUB_USERNAME" \
+      #       --password "$DOCKERHUB_TOKEN"
 
       - name: Deploy Docker image
         env:
