@@ -68,3 +68,19 @@ El workflow también utiliza una configuración de concurrencia para cancelar ej
 La etiqueta `latest` es utilizada por el pipeline de despliegue en Azure.
 
 Los resultados pueden consultarse desde la pestaña Actions del repositorio y las imágenes publicadas están disponibles en [Docker Hub](https://hub.docker.com/r/jlf3rnandes/pontia-devops/tags).
+
+### Pipeline de despliegue
+
+**Fichero:** [deploy.yml](.github/workflows/deploy.yml)
+
+Este pipeline se ejecuta únicamente de forma manual, con el objetivo de desplegar en Azure Container Apps la imagen Docker publicada en Docker Hub.
+
+El workflow realiza las siguientes acciones:
+
+1. Inicio de sesión en Azure mediante credenciales almacenadas como secretos de GitHub.
+2. Selección de la imagen de Docker Hub con la etiqueta `latest`.
+3. Actualización de la Container App con la imagen seleccionada.
+4. Creación de una nueva revisión con un nombre único en cada despliegue.
+5. Configuración de las variables de entorno de la aplicación.
+
+Para ejecutarlo, hay que acceder a la pestaña Actions del repositorio, seleccionar **Despliegue de Imagen** y pulsar **Run workflow**. Los resultados pueden consultarse desde esa misma pestaña.
