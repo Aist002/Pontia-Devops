@@ -11,7 +11,16 @@ Actividad de evaluacion del módulo Devops del Máster en IA, Cloud Computing & 
 
 ## Funcionamiento de la app
 
+### Ejecutar con Docker
 
+Construye la imagen y arranca la API en el puerto 8000:
+
+```bash
+docker build -t pontia-task-api .
+docker run --rm -p 8000:8000 pontia-task-api
+```
+
+La documentacion interactiva de la API estara disponible en `http://localhost:8000/docs`.
 
 ## Pipelines
 
