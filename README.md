@@ -47,3 +47,24 @@ El workflow realiza las siguientes acciones:
 
 Los resultados pueden consultarse desde la propia pull request o
 desde la pestaña Actions del repositorio.
+
+### Pipeline de construcción y publicación
+
+**Fichero:** [build.yml](.github/workflows/build.yml)
+
+Este pipeline se ejecuta automáticamente con cada push o merge en la rama `main`, con el objetivo de construir y publicar la imagen Docker de la aplicación.
+
+El workflow realiza las siguientes acciones:
+
+1. Descarga del código del repositorio.
+2. Configuración de Docker Buildx sobre Ubuntu.
+3. Autenticación en Docker Hub mediante las variables `DOCKERHUB_USERNAME`, `DOCKERHUB_REPO` y el secreto `DOCKERHUB_TOKEN` para la configuración de la publicación.
+4. Construcción de la imagen Docker utilizando el Dockerfile del proyecto.
+5. Publicación de la imagen en Docker Hub mediante `push: true`.
+6. Etiquetado de la imagen con `latest` y el SHA del commit para identificar la versión del código utilizada.
+
+El workflow también utiliza una configuración de concurrencia para cancelar ejecuciones anteriores del mismo pipeline que todavía estén en curso.
+
+La etiqueta `latest` es utilizada por el pipeline de despliegue en Azure.
+
+Los resultados pueden consultarse desde la pestaña Actions del repositorio y las imágenes publicadas están disponibles en [Docker Hub](https://hub.docker.com/r/jlf3rnandes/pontia-devops/tags).
