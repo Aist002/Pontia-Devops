@@ -49,11 +49,9 @@
 - Configuración de los secretos (credenciales de Azure y token de Docker Hub) y de las variables (usuario y repositorio de Docker Hub, grupo de recursos y nombre de la Container App) en GitHub.
 - Creación del repositorio `pontia-devops` en Docker Hub.
 - Inicio de sesión en Azure desde el workflow mediante un service principal (`azure/login`).
-- Actualización de la Azure Container App con la imagen de Docker Hub mediante `az containerapp update`, generando una revisión con nombre propio en cada despliegue (`--revision-suffix`).
 
 ## Problemas
 
-- El workflow no se ejecutaba por un error de indentación en el bloque `on:` del fichero YAML. Se solucionó corrigiendo los espacios.
 - El botón «Run workflow» solo aparece cuando el fichero está en `main`. Para probarlo antes, se añadió temporalmente un trigger `push` sobre la rama de desarrollo, que se eliminó antes de la pull request.
 - Error `LinkedAuthorizationFailed` al ejecutar `az containerapp registry set`: el service principal no tenía el permiso `managedEnvironments/join/action`. Como la imagen de Docker Hub es pública, Azure puede descargarla sin credenciales, por lo que se eliminó ese paso.
 
