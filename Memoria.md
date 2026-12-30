@@ -66,3 +66,23 @@
 - Publicación correcta de la imagen en Docker Hub con las etiquetas `latest` y SHA del commit.
 - Verificación de que ambas etiquetas apuntan a la misma imagen mediante la comprobación de su digest.
 - Imagen disponible para su posterior despliegue en Azure.
+
+# Jorge Fernandes Casas
+
+## Tareas
+
+- Desarrollo del pipeline de despliegue mediante GitHub Actions en el fichero `.github/workflows/deploy.yml`.
+- Configuración del workflow para que solo se arranque manualmente (`workflow_dispatch`).
+- Configuración de los secretos (credenciales de Azure y token de Docker Hub) y de las variables (usuario y repositorio de Docker Hub, grupo de recursos y nombre de la Container App) en GitHub.
+- Creación del repositorio `pontia-devops` en Docker Hub.
+- Inicio de sesión en Azure desde el workflow mediante un service principal (`azure/login`).
+
+## Problemas
+
+- El botón «Run workflow» solo aparece cuando el fichero está en `main`. Para probarlo antes, se añadió temporalmente un trigger `push` sobre la rama de desarrollo, que se eliminó antes de la pull request.
+- Error `LinkedAuthorizationFailed` al ejecutar `az containerapp registry set`: el service principal no tenía el permiso `managedEnvironments/join/action`. Como la imagen de Docker Hub es pública, Azure puede descargarla sin credenciales, por lo que se eliminó ese paso.
+
+## Resultados
+
+- Inicio de sesión en Azure y actualización de la Container App completados correctamente con una imagen de prueba.
+- Pull request #4 aceptada, con el pipeline de integración en verde.
